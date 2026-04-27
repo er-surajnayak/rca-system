@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+boto3
+google-generativeai
+faiss-cpu
+langchain
+python-dotenv
+pandas
+numpy

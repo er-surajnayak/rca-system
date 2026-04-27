@@ -1,0 +1,23 @@
+version: '3.9'
+
+services:
+  backend:
+    build: ./backend
+    container_name: rca-backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./backend/.env.example      # swap to .env in production
+    volumes:
+      - ./backend:/app
+      - /app/venv                   # keep venv inside container
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: rca-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
